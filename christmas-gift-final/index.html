@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Christmas Gift for You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header class="hero night">
+    <div class="lights" aria-hidden="true"></div>
+    <p>A Little Something Made Just For You<span id="forHer"></span></p>
+    <h1 data-k="greeting">Merry Christmas, My Love!</h1>
+    <p class="sub" data-k="heroSubtitle"></p>
+    <div class="tree" aria-hidden="true"><b>★</b><i></i></div>
+    <button class="btn" id="openGift">Open Your Christmas Gift</button>
+    <p class="hand">Made with love, just for you.</p>
+  </header>
+
+  <main>
+    <section id="letterSection">
+      <h2>Your Christmas letter</h2>
+      <p>Tap the envelope to break the seal.</p>
+      <button id="envelope" aria-label="Open your letter">
+        <span class="back"></span>
+        <span class="peek">My Love…</span>
+        <span class="front"><span class="hand">A Letter For You ♡</span></span>
+        <span class="flap"></span>
+        <span class="seal">♥</span>
+      </button>
+    </section>
+
+    <section class="night">
+      <h2>One Picture, A Thousand Memories</h2>
+      <figure class="polaroid">
+        <button id="photoButton" aria-label="Enlarge our photo" disabled>
+          <span id="photoHolder">🎄<br>♡<br><small>Our photo will be here soon</small></span>
+          <img id="photo" alt="The two of us together" hidden>
+        </button>
+        <figcaption class="hand" data-k="photoCaption"></figcaption>
+      </figure>
+      <p class="hand" data-k="photoNote"></p>
+    </section>
+
+    <section>
+      <h2>A Little Piece of Me, Just for You</h2>
+      <p>Since I can't whisper these words beside you, let me send them through my voice.</p>
+      <div class="card player" id="player">
+        <span aria-hidden="true">🎙️</span>
+        <div class="wave" aria-hidden="true"></div>
+        <button class="play" id="play" aria-label="Play voice message" disabled>▶&#xFE0E;</button>
+        <input type="range" id="seek" min="0" max="100" value="0" aria-label="Playback progress" disabled>
+        <p id="time">0:00 / 0:00</p>
+        <p class="hand" id="voiceStatus" aria-live="polite">A little voice message is waiting for you.</p>
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <section class="forest">
+      <h2>Now, It's Your Turn</h2>
+      <p>I've left you a little space to send something back.</p>
+      <form class="card" id="replyForm" novalidate>
+        <label for="email">Your email (optional)</label>
+        <input type="email" id="email" autocomplete="email">
+        <label for="message">Your message</label>
+        <textarea id="message" rows="6" required></textarea>
+        <button class="btn" type="submit">Send Your Reply</button>
+        <p id="formStatus" aria-live="polite">This opens your email app with your message filled in. Press Send there to deliver it.</p>
+      </form>
+    </section>
+
+    <section id="dateSection" hidden>
+      <h2 data-k="specialDateLabel"></h2>
+      <p class="hand big" data-k="specialDate"></p>
+    </section>
+
+    <section class="night">
+      <div class="lights" aria-hidden="true"></div>
+      <h2>One Last Thing...</h2>
+      <button class="btn" id="surprise" aria-expanded="false" aria-controls="secret">A Little Surprise ❤️</button>
+      <div id="secret"><p class="hand" data-k="finalMessage"></p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with love, across every mile. ❤️</p>
+    <p>Christmas 2026</p>
+  </footer>
+
+  <dialog id="letter" aria-label="Your Christmas letter">
+    <div class="paper hand" id="letterText"></div>
+    <button class="btn close">Close letter</button>
+  </dialog>
+
+  <dialog id="lightbox" aria-label="Our photo">
+    <img id="bigPhoto" alt="The two of us together">
+    <button class="btn close">Close photo</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
